@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 158 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 158 84% 39%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 158 84% 39%;
+    --radius: 0.75rem;
+    --font-display: 'DM Serif Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.04] backdrop-blur-sm border border-white/[0.08] rounded-2xl;
+  }
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-white/[0.07] hover:border-white/[0.14];
+  }
+  .emerald-glow {
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.15);
+  }
+  .score-ball {
+    @apply w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold font-mono;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .draw-number {
+    @apply w-11 h-11 rounded-full flex items-center justify-center text-base font-bold font-mono;
+    background: linear-gradient(135deg, #10b981, #047857);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+  }
+  .stat-card {
+    @apply glass-card p-6 flex flex-col gap-2;
+  }
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-400
+           transition-all duration-200 hover:text-white hover:bg-white/[0.06];
+  }
+  .nav-link.active {
+    @apply text-white bg-white/[0.08];
+  }
+  .page-title {
+    font-family: var(--font-display);
+    @apply text-3xl text-white;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .btn-primary {
+    @apply bg-emerald-500 hover:bg-emerald-400 text-white font-semibold px-6 py-2.5 rounded-xl
+           transition-all duration-200 active:scale-[0.98] shadow-lg shadow-emerald-500/20;
+  }
+  .btn-secondary {
+    @apply bg-white/[0.08] hover:bg-white/[0.12] text-white font-medium px-6 py-2.5 rounded-xl
+           border border-white/[0.1] transition-all duration-200 active:scale-[0.98];
+  }
+  .input-field {
+    @apply w-full bg-white/[0.05] border border-white/[0.1] rounded-xl px-4 py-3 text-white
+           placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/50
+           focus:border-emerald-500/50 transition-all duration-200;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* Animations */
+.animate-in-1 { animation: fade-in 0.5s ease-out 0.1s both; }
+.animate-in-2 { animation: fade-in 0.5s ease-out 0.2s both; }
+.animate-in-3 { animation: fade-in 0.5s ease-out 0.3s both; }
+.animate-in-4 { animation: fade-in 0.5s ease-out 0.4s both; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero background */
+.hero-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(5, 150, 105, 0.08), transparent),
+    #0a0a0a;
+}
+
+/* Number ball hover */
+.score-ball:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
+}
